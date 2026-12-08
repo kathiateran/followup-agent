@@ -59,7 +59,7 @@ def run_draft(args: argparse.Namespace) -> int:
         if result.ok:
             if result.attempts > 1:
                 print(f"  (needed {result.attempts} attempts)")
-            print(f"  Subject: {result.draft.subject}")
+            print(f"  Subject: {result.draft.subject} ({len(result.draft.body.split())} words)")
             print(f"  Next step: {result.draft.next_step}")
             if result.draft.missing_info:
                 print(f"  Missing: {', '.join(result.draft.missing_info)}")

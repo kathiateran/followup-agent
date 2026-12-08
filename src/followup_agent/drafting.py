@@ -17,7 +17,11 @@ from followup_agent.models import Meeting
 
 PROMPTS_DIR = Path(__file__).resolve().parents[2] / "prompts"
 DEFAULT_MODEL = "claude-haiku-5-5"
-DEFAULT_MAX_TOKENS = 1024
+# Haiku 5.5 thinks before answering, and thinking tokens count toward
+# max_tokens. 1024 was too tight: some replies spent it all on thinking and
+# came back empty. Low effort keeps thinking short; 2048 leaves headroom.
+DEFAULT_MAX_TOKENS = 2048
+DEFAULT_EFFORT = "low"
 
 
 class Draft(BaseModel):
@@ -51,6 +55,7 @@ class ModelReply:
     text: str
     input_tokens: int = 0
     output_tokens: int = 0
+    stop_reason: str | None = None
 
 
 class Model(Protocol):
@@ -64,10 +69,12 @@ class ClaudeModel:
         self,
         model: str = DEFAULT_MODEL,
         max_tokens: int = DEFAULT_MAX_TOKENS,
+        effort: str = DEFAULT_EFFORT,
         client: anthropic.Anthropic | None = None,
     ):
         self.model = model
         self.max_tokens = max_tokens
+        self.effort = effort
         self.client = client or anthropic.Anthropic()
 
     def generate(self, system: str, user: str) -> ModelReply:
@@ -76,13 +83,17 @@ class ClaudeModel:
             max_tokens=self.max_tokens,
             system=system,
             messages=[{"role": "user", "content": user}],
-            output_config={"format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
+            output_config={
+                "effort": self.effort,
+                "format": {"type": "json_schema", "schema": DRAFT_SCHEMA},
+            },
         )
         text = "".join(block.text for block in response.content if block.type == "text")
         return ModelReply(
             text=text,
             input_tokens=response.usage.input_tokens,
             output_tokens=response.usage.output_tokens,
+            stop_reason=response.stop_reason,
         )
 
 
@@ -141,6 +152,10 @@ def draft_followup(meeting: Meeting, model: Model, today: date, retries: int = 1
         reply = model.generate(system, prompt)
         input_tokens += reply.input_tokens
         output_tokens += reply.output_tokens
+        if reply.stop_reason == "max_tokens":
+            # Cut off before finishing: say so plainly instead of "invalid JSON".
+            error = "reply was cut off at the token limit (max_tokens)"
+            continue
         try:
             draft = Draft.model_validate_json(reply.text)
             return DraftResult(meeting, draft, attempt, input_tokens, output_tokens)

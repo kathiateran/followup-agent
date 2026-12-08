@@ -1,0 +1,142 @@
+[
+  {
+    "meeting_id": "m11",
+    "contact": "Aisha Bello",
+    "company": "Greenleaf Grocers",
+    "draft": {
+      "subject": "Curbside pickup booking for Greenleaf Grocers",
+      "body": "Hi Aisha,\n\nThank you for taking the time to talk with me on November 18 about curbside pickup slots for your two neighborhood stores. Apologies for the delay in following up.\n\nRelay's booking pages let your customers choose a pickup time from a link or from a page on your website, and automatic reminders go out by email, SMS and WhatsApp. You can also set an arrival window and send an \"on the way\" text, which may help with curbside timing. Relay doesn't make phone calls.\n\nYou asked about a free trial. Relay offers a 14-day trial with all features and no card needed, so you can test the pickup flow before deciding anything. I also know cost matters to you, so I can walk you through pricing for two locations at [price for 2 locations].\n\nWould you be free for a 20-minute call this week or next? Please let me know which times work best for you.\n\nBest,\nMarcus",
+      "next_step": "Confirm the trial start and send the pricing for two locations, then propose call times to Aisha.",
+      "missing_info": [
+        "[price for 2 locations]: set the per-staff-login price and any discount before sending"
+      ]
+    },
+    "error": null,
+    "attempts": 2,
+    "input_tokens": 3759,
+    "output_tokens": 1424,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m13",
+    "contact": "Maya Patel",
+    "company": "Orbit Learning",
+    "draft": {
+      "subject": "Orbit Learning: tutor availability and per-session payments",
+      "body": "Hi Maya,\n\nThank you for walking me through how Orbit Learning books sessions today. Right now parents book by email and tutors set their availability in a Google Sheet, and you'd like each tutor to manage their own availability. I'm sorry this follow-up took longer than it should have, given our meeting on November 27.\n\nHere is how Relay fits. Each staff member sets their own availability, and customers book from a booking page on your website or from a link. Parents can pay per session online by card at booking, through Stripe. Relay also sends automatic reminders by email, SMS and WhatsApp, and it syncs two ways with Google Calendar.\n\nYou mentioned a demo for the founders. Would you be open to a 30-minute demo with them? Please reply with a few times that work for you and I'll confirm one. Pricing for roughly 25 tutors is [price for 25 tutor logins per month], and the 14-day free trial needs no card.\n\nBest,\nSofia",
+      "next_step": "Send the founders demo invite once Maya replies with times, and confirm the 25-login pricing.",
+      "missing_info": [
+        "[price for 25 tutor logins per month]"
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 1854,
+    "output_tokens": 413,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m04",
+    "contact": "Tom Becker",
+    "company": "Harborview Fitness",
+    "draft": {
+      "subject": "Following up on our conversation",
+      "body": "Hi Tom,\n\nThanks for making time to meet last week. I'm sorry I didn't follow up sooner. I don't have detailed notes from our conversation, so I'd like to make sure I pick up where it matters most to you.\n\nCould you tell me what would be most useful as a next step? It could be a short walkthrough of how booking pages and reminders work for a gym like Harborview, a look at how group classes and waitlists are handled, or simply a few questions to see whether Relay fits your needs.\n\nWhich times work for you this week or next for a 20-minute call? Just let me know what suits you and I'll arrange it.\n\nBest,\nMarcus",
+      "next_step": "Ask Tom which next step he prefers and which times work for a short call, after confirming what was discussed at the meeting.",
+      "missing_info": [
+        "meeting notes"
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 1785,
+    "output_tokens": 297,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m05",
+    "contact": "Lucía Hernández",
+    "company": "Grupo Alameda",
+    "draft": null,
+    "error": "reply: Invalid JSON: EOF while parsing a value at line 1 column 0",
+    "attempts": 2,
+    "input_tokens": 3845,
+    "output_tokens": 2048,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m18",
+    "contact": "Liam O'Connor",
+    "company": "Maplewood Senior Living",
+    "draft": {
+      "subject": "Large-text booking pages for Maplewood family visits",
+      "body": "Hi Liam,\n\nThank you for walking me through how Maplewood's families book visits and tours by phone. Your need for large-text booking pages is something Relay supports: pages can be shown in English or Spanish and include a large-text mode for readability. Reminders go out by email, SMS and WhatsApp, but Relay does not make phone calls, so I want to be clear that it can't place confirmation calls for families who prefer them. The nearest option is an automatic text or email confirmation.\n\nYou also mentioned checking with IT about single sign-on. Relay doesn't offer SSO yet; it is on the roadmap with no date, so I'd rather you hear that now than find out later.\n\nSince it's been a week since we spoke, I apologize for the delay in following up. Would you be open to a 14-day free trial, with no card needed, so your team can test the large-text booking page with a few real visits? Which times work for you this week or next for a short call to set it up?\n\nBest,\nMarcus",
+      "next_step": "Send the email and offer a 14-day trial with the large-text booking page, then book a setup call once Liam replies.",
+      "missing_info": []
+    },
+    "error": null,
+    "attempts": 2,
+    "input_tokens": 3755,
+    "output_tokens": 1428,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m10",
+    "contact": "Ryan Walsh",
+    "company": "Lakeside Property Management",
+    "draft": {
+      "subject": "Technician scheduling and arrival windows for Lakeside",
+      "body": "Hi Ryan,\n\nThank you for the time on Thursday, December 3, walking through technician scheduling with your maintenance team. Sorry this follow-up is a few days late.\n\nYou mentioned wanting tenants to pick a 2-hour arrival window and get a text when the technician is on the way. Relay supports both: customers can choose an arrival window of a set length, such as 2 hours, and receive an \"on the way\" text. Each staff member also sets their own availability, and bookings can be assigned round-robin across a team.\n\nTo size the setup, could you let me know how many technicians would need their own logins? Pricing is per staff login per month, and I can put together a quote for that number.\n\nWould you be free for a 20-minute call next week so we can confirm the details? Please share a few times that work for you.\n\nBest,\nSofia",
+      "next_step": "Confirm technician count for logins, then send the pricing quote and propose a 20-minute call.",
+      "missing_info": [
+        "Number of technicians needing logins (to confirm with Ryan)",
+        "Per-login monthly price for the quote [price per staff login per month]",
+        "Any discount or annual billing option to include, if applicable"
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 1850,
+    "output_tokens": 416,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m14",
+    "contact": "Carlos Ruiz",
+    "company": "Riverbend Coffee Roasters",
+    "draft": {
+      "subject": "Paid cupping class bookings and waitlist for Riverbend",
+      "body": "Hi Carlos,\n\nThank you for walking me through Riverbend's weekend cupping classes and wholesale tastings on Friday. Paid class bookings with a waitlist are exactly what Relay is built for. Customers can pay a deposit or the full amount at booking by card through Stripe, and group bookings have a maximum group size with an automatic waitlist that fills in when a spot opens.\n\nI'm sorry it has taken me a few days to follow up. You mentioned a competitor quote, and it would help me to know roughly what you're comparing, so I can show you how Relay's pricing for your team would stack up. [competitor quote details, if Carlos is willing to share]\n\nWould you be open to a 20-minute call this week or next to walk through how a class booking page would look for Riverbend? Please let me know which times work best for you.\n\nBest,\nAva",
+      "next_step": "Send the email after filling in the pricing placeholder, then propose a call time to Carlos",
+      "missing_info": [
+        "Pricing for Riverbend's staff logins (per staff login per month, with any annual discount)",
+        "Confirm whether to ask Carlos about the competitor quote details or leave that line out"
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 1836,
+    "output_tokens": 420,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m06",
+    "contact": "Grace Liu",
+    "company": "Atlas Coworking",
+    "draft": {
+      "subject": "Room booking with member logins for Atlas Coworking",
+      "body": "Hi Grace,\n\nThank you for walking me through how members book rooms across your two locations. Moving off the shared spreadsheet should stop the double-bookings you described. Relay's room and resource booking lets members and staff log in and book meeting rooms, equipment or service bays themselves, and each member sees what is free before they pick a slot.\n\nYou also asked about a discount for annual billing. Our pricing is per staff login per month, and I can confirm the annual figures once we have the number of logins you need: [price per login per month] with [annual discount]. Relay also has a 14-day free trial with all features and no card needed, so your team can test room booking before you decide.\n\nWould a 20-minute call this week or next work for you so we can set up the trial? Please share a couple of times that suit you.\n\nBest,\nAva",
+      "next_step": "Send the annual pricing and trial offer once the salesperson confirms the price and discount, and get Grace's available times for a call.",
+      "missing_info": [
+        "Price per staff login per month for Atlas Coworking",
+        "Annual billing discount amount",
+        "Number of staff logins needed across both locations"
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 1834,
+    "output_tokens": 393,
+    "model": "claude-haiku-5-5"
+  }
+]

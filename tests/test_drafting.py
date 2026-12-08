@@ -19,13 +19,19 @@ GOOD = json.dumps({
 class FakeModel:
     """Returns the replies it was given, in order, and records each prompt."""
 
-    def __init__(self, *replies: str):
+    def __init__(self, *replies: str | ModelReply):
         self.replies = list(replies)
         self.prompts: list[str] = []
 
     def generate(self, system: str, user: str) -> ModelReply:
         self.prompts.append(user)
-        return ModelReply(text=self.replies.pop(0), input_tokens=100, output_tokens=50)
+        reply = self.replies.pop(0)
+        if isinstance(reply, ModelReply):
+            return reply
+        return ModelReply(text=reply, input_tokens=100, output_tokens=50)
+
+
+CUT_OFF = ModelReply(text="", input_tokens=100, output_tokens=2048, stop_reason="max_tokens")
 
 
 def meeting(notes: str = "Wants room booking with member logins.") -> Meeting:
@@ -103,3 +109,16 @@ def test_system_prompt_includes_the_relay_product_facts():
     assert "<relay_facts>" in system
     assert "Single sign-on (SSO): not available" in system
     assert "$" not in system  # every template placeholder was filled
+
+
+def test_reply_cut_off_at_the_token_limit_is_retried():
+    result = draft_followup(meeting(), today=TODAY, model=FakeModel(CUT_OFF, GOOD))
+    assert result.ok
+    assert result.attempts == 2
+
+
+def test_two_cut_off_replies_report_the_token_limit_not_bad_json():
+    result = draft_followup(meeting(), today=TODAY, model=FakeModel(CUT_OFF, CUT_OFF))
+    assert not result.ok
+    assert "token limit" in result.error
+    assert result.output_tokens == 4096
