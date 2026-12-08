@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-up review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #E9EDF1;
+    --sheet: #FFFFFF;
+    --ink: #1B2433;
+    --ink-soft: #566173;
+    --rule: #CBD3DC;
+    --rule-soft: #DDE3E9;
+    --mark: #FFE15A;
+    --mark-edge: #E8C21C;
+    --approve: #17603E;
+    --approve-tint: #E2F0E8;
+    --reject: #A12B22;
+    --reject-tint: #F7E4E2;
+    --focus: #2F55D4;
+
+    --ui: "Atkinson Hyperlegible", system-ui, sans-serif;
+    --letter: "Literata", Georgia, serif;
+
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.5 var(--ui);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* ---------- Frame ---------- */
+  .app {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+  }
+  .masthead {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: var(--s5);
+    padding: var(--s4) var(--s5);
+    border-bottom: 1px solid var(--rule);
+    background: var(--sheet);
+  }
+  .masthead h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+  .tally { display: flex; gap: var(--s5); margin: 0; padding: 0; list-style: none; color: var(--ink-soft); }
+  .tally strong { color: var(--ink); font-size: 18px; margin-right: var(--s1); }
+  .tally .ready strong { color: var(--approve); }
+
+  /* ---------- Queue ---------- */
+  .queue {
+    border-right: 1px solid var(--rule);
+    overflow-y: auto;
+    padding: var(--s4) 0 var(--s6);
+  }
+  .queue h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: var(--s4) var(--s5) var(--s2);
+  }
+  .queue ol { list-style: none; margin: 0; padding: 0; }
+  .queue button {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    gap: var(--s2) var(--s3);
+    align-items: start;
+    width: 100%;
+    padding: var(--s3) var(--s5);
+    border: 0;
+    border-left: 4px solid transparent;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+  .queue button:hover { background: rgba(27, 36, 51, 0.04); }
+  .queue button[aria-current="true"] { background: var(--sheet); border-left-color: var(--ink); }
+  .queue .who { font-weight: 700; line-height: 1.3; }
+  .queue .co { display: block; font-weight: 400; color: var(--ink-soft); font-size: 14px; }
+  .queue .fill {
+    font-size: 13px;
+    background: var(--mark);
+    padding: 0 var(--s2);
+    border-radius: 2px;
+    white-space: nowrap;
+    align-self: center;
+  }
+  .glyph { width: 20px; height: 20px; margin-top: 1px; }
+
+  /* ---------- Desk ---------- */
+  .desk { overflow-y: auto; padding: var(--s5) var(--s6) 0; }
+  .desk-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); margin-bottom: var(--s5); }
+  .desk-head h2 { font-size: 26px; line-height: 1.2; margin: 0; letter-spacing: -0.015em; }
+  .desk-head p { margin: 0; color: var(--ink-soft); }
+
+  .spread {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(0, 1.7fr);
+    gap: var(--s6);
+    align-items: start;
+  }
+
+  /* Source: the meeting notes, set quietly in the margin */
+  .source h3, .flags h3 { font-size: 15px; margin: 0 0 var(--s2); }
+  .source .notes { margin: 0 0 var(--s5); white-space: pre-wrap; max-width: 46ch; }
+  .source .notes.empty { color: var(--ink-soft); font-style: italic; }
+  .flags ul { margin: 0; padding-left: var(--s5); color: var(--ink-soft); }
+  .flags li { margin-bottom: var(--s2); }
+  .meta { margin: var(--s5) 0 0; display: grid; grid-template-columns: auto 1fr; gap: var(--s1) var(--s4); font-size: 14px; color: var(--ink-soft); }
+  .meta dt { font-weight: 700; color: var(--ink); }
+  .meta dd { margin: 0; }
+
+  /* The proof: the draft as a letter sheet */
+  .sheet {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    padding: var(--s6) var(--s7) var(--s6);
+    margin-bottom: var(--s7);
+  }
+  .envelope { display: grid; grid-template-columns: 64px 1fr; gap: var(--s2) var(--s3); margin: 0 0 var(--s5); padding-bottom: var(--s4); border-bottom: 1px solid var(--rule-soft); }
+  .envelope dt { color: var(--ink-soft); }
+  .envelope dd { margin: 0; }
+  .envelope .subject { font-weight: 700; }
+  .letter {
+    font-family: var(--letter);
+    font-size: 17px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    max-width: 64ch;
+    margin: 0;
+  }
+  mark {
+    background: linear-gradient(transparent 8%, var(--mark) 8%, var(--mark) 92%, transparent 92%);
+    color: inherit;
+    padding: 0 2px;
+    box-shadow: 0 2px 0 var(--mark-edge);
+  }
+  .after { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--rule-soft); display: flex; justify-content: space-between; gap: var(--s4); font-size: 14px; color: var(--ink-soft); }
+  .after strong { color: var(--ink); }
+
+  /* Edit mode */
+  .field { display: block; margin-bottom: var(--s4); }
+  .field span { display: block; font-size: 14px; font-weight: 700; margin-bottom: var(--s1); }
+  .field input, .field textarea {
+    width: 100%;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: var(--s2) var(--s3);
+    background: #FBFCFD;
+  }
+  .field textarea { font-family: var(--letter); font-size: 17px; line-height: 1.7; min-height: 320px; resize: vertical; }
+  .left-to-fill { margin: 0 0 var(--s4); font-size: 14px; }
+  .left-to-fill.done { color: var(--approve); }
+
+  /* Verdict: the action bar under the sheet */
+  .verdict {
+    position: sticky;
+    bottom: 0;
+    margin: 0 calc(-1 * var(--s6));
+    padding: var(--s4) var(--s6);
+    background: rgba(233, 237, 241, 0.94);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+  }
+  .verdict .why { flex: 1; color: var(--ink-soft); font-size: 14px; }
+  .btn {
+    border: 1px solid var(--ink);
+    background: var(--sheet);
+    padding: var(--s2) var(--s4);
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 40px;
+  }
+  .btn kbd { font: inherit; font-weight: 400; color: var(--ink-soft); margin-left: var(--s2); font-size: 13px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.approve { background: var(--approve); border-color: var(--approve); color: #fff; }
+  .btn.approve kbd { color: rgba(255,255,255,0.75); }
+  .btn.quiet { border-color: transparent; background: none; color: var(--reject); }
+  .btn.danger { background: var(--reject); border-color: var(--reject); color: #fff; }
+
+  .reject-box { flex: 1; display: flex; gap: var(--s3); align-items: center; }
+  .reject-box input { flex: 1; border: 1px solid var(--reject); border-radius: 3px; padding: var(--s2) var(--s3); background: var(--sheet); }
+
+  /* Reviewed drafts */
+  .stamp { padding: var(--s3) var(--s4); margin-bottom: var(--s4); border-left: 4px solid; }
+  .stamp p { margin: 0; }
+  .stamp.approved, .stamp.edited { border-color: var(--approve); background: var(--approve-tint); }
+  .stamp.rejected { border-color: var(--reject); background: var(--reject-tint); }
+  details.original { margin-top: var(--s5); font-size: 14px; }
+  details.original summary { cursor: pointer; color: var(--ink-soft); }
+  details.original .letter { font-size: 15px; color: var(--ink-soft); margin-top: var(--s3); }
+
+  /* Empty and toast */
+  .empty-state { max-width: 52ch; margin: var(--s7) auto; }
+  .empty-state code { background: var(--sheet); padding: 2px var(--s2); border: 1px solid var(--rule); border-radius: 3px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 88px; transform: translate(-50%, 12px);
+    background: var(--ink); color: #fff; padding: var(--s3) var(--s5); border-radius: 3px;
+    opacity: 0; transition: opacity .18s, transform .18s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.error { background: var(--reject); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  @media (max-width: 980px) {
+    .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; height: auto; }
+    .queue { border-right: 0; border-bottom: 1px solid var(--rule); max-height: 40vh; }
+    .queue button { padding: var(--s3) var(--s4); }
+    .desk { padding: var(--s5) var(--s4) 0; overflow: visible; min-width: 0; }
+    .desk-head h2 { font-size: 22px; overflow-wrap: anywhere; }
+    .spread { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+    .sheet { padding: var(--s5) var(--s4); margin-bottom: var(--s5); }
+    .envelope { grid-template-columns: 56px minmax(0, 1fr); }
+    .envelope dd { overflow-wrap: anywhere; }
+    .verdict { margin: 0 calc(-1 * var(--s4)); padding: var(--s3) var(--s4); flex-wrap: wrap; }
+    .verdict .why { flex-basis: 100%; order: -1; }
+    .verdict .btn.quiet { margin-right: auto; }
+    .reject-box { flex-basis: 100%; }
+    .btn kbd { display: none; }
+    .masthead { flex-wrap: wrap; gap: var(--s2) var(--s5); }
+  }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="masthead">
+    <h1>Follow-up review</h1>
+    <ul class="tally" id="tally"></ul>
+  </header>
+  <nav class="queue" id="queue" aria-label="Drafts"></nav>
+  <main class="desk" id="desk"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-pending" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#566173" stroke-width="2"/></symbol>
+  <symbol id="g-approved" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#17603E"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-edited" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#17603E"/><path d="M6.5 13.5l1-3 5-5 2 2-5 5-3 1z" fill="#fff"/></symbol>
+  <symbol id="g-rejected" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#A12B22"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<script>
+const PLACEHOLDER = /\[[^\[\]\n]+\]/g;
+const STATUS_TEXT = { pending: "To review", approved: "Approved", edited: "Edited and approved", rejected: "Rejected" };
+const state = { drafts: [], counts: {}, ready: 0, selected: null, mode: "view" };
+
+const $ = (sel, root = document) => root.querySelector(sel);
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === false || v == null) continue;
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) if (c != null && c !== false) node.append(c);
+  return node;
+}
+function glyph(status) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "glyph"); svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", `#g-${status}`); svg.append(use);
+  return svg;
+}
+// Letter text with placeholders wrapped in <mark>, built from text nodes (no innerHTML).
+function marked(text) {
+  const frag = document.createDocumentFragment();
+  let last = 0;
+  for (const m of text.matchAll(PLACEHOLDER)) {
+    frag.append(text.slice(last, m.index), el("mark", {}, m[0]));
+    last = m.index + m[0].length;
+  }
+  frag.append(text.slice(last));
+  return frag;
+}
+const day = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+const time = iso => new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const firstName = s => s.split(" ")[0];
+const current = () => state.drafts.find(d => d.meeting_id === state.selected);
+const pending = () => state.drafts.filter(d => d.status === "pending");
+
+function toast(msg, isError = false) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.className = "toast show" + (isError ? " error" : "");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.className = "toast" + (isError ? " error" : ""), 2600);
+}
+
+async function api(path, body) {
+  const res = await fetch(path, body === undefined ? {} : {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "That didn't save. Check the fields and try again.");
+  return data;
+}
+
+function apply(data) {
+  Object.assign(state, { drafts: data.drafts, counts: data.counts, ready: data.ready });
+  if (!current()) state.selected = (pending()[0] || state.drafts[0] || {}).meeting_id || null;
+}
+
+// ---------- Render ----------
+
+function render() {
+  renderTally(); renderQueue(); renderDesk();
+}
+
+function renderTally() {
+  const c = state.counts;
+  $("#tally").replaceChildren(
+    el("li", {}, el("strong", {}, String(c.pending ?? 0)), "to review"),
+    el("li", { class: "ready" }, el("strong", {}, String(state.ready)), "ready to send"),
+    el("li", {}, el("strong", {}, String(c.rejected ?? 0)), "rejected"),
+  );
+}
+
+function queueItem(d) {
+  const toFill = d.status === "pending" ? d.placeholders.length : 0;
+  return el("li", {},
+    el("button", {
+      "aria-current": d.meeting_id === state.selected ? "true" : "false",
+      onclick: () => { state.selected = d.meeting_id; state.mode = "view"; render(); $("#desk").scrollTop = 0; },
+    },
+      glyph(d.status),
+      el("span", { class: "who" }, d.contact, el("span", { class: "co" }, d.company),
+         el("span", { class: "visually-hidden" }, `, ${STATUS_TEXT[d.status]}`)),
+      toFill ? el("span", { class: "fill" }, `${toFill} to fill`) : null,
+    ));
+}
+
+function renderQueue() {
+  const todo = state.drafts.filter(d => d.status === "pending");
+  const done = state.drafts.filter(d => d.status !== "pending");
+  $("#queue").replaceChildren(
+    el("h2", {}, `To review (${todo.length})`),
+    todo.length ? el("ol", {}, todo.map(queueItem)) : el("p", { style: "margin: 0 24px; color: var(--ink-soft)" }, "All caught up."),
+    done.length ? el("h2", {}, `Reviewed (${done.length})`) : null,
+    done.length ? el("ol", {}, done.map(queueItem)) : null,
+  );
+}
+
+function renderDesk() {
+  const d = current();
+  const desk = $("#desk");
+  if (!d) {
+    desk.replaceChildren(el("div", { class: "empty-state" },
+      el("h2", {}, "No drafts yet"),
+      el("p", {}, "Draft follow-ups for meetings that never got one, then come back here to review them:"),
+      el("p", {}, el("code", {}, "uv run followup-agent draft --today 2026-12-08")),
+    ));
+    return;
+  }
+  const email = d.final || d.draft;
+  desk.replaceChildren(
+    el("div", { class: "desk-head" },
+      el("h2", {}, `${d.contact}, ${d.company}`),
+      el("p", {}, `Met ${day(d.meeting_date)} with ${d.owner}`),
+    ),
+    el("div", { class: "spread" },
+      source(d),
+      el("article", { class: "sheet", "aria-label": "Draft email" },
+        d.status !== "pending" ? stampFor(d) : null,
+        state.mode === "edit" ? editor(d) : letter(d, email),
+      ),
+    ),
+    d.status === "pending" ? verdict(d) : null,
+  );
+  if (state.mode === "edit") $("#f-body").focus();
+  if (state.mode === "reject") $("#reject-note").focus();
+}
+
+function source(d) {
+  const flags = d.draft.missing_info;
+  return el("aside", { class: "source", "aria-label": "Meeting notes" },
+    el("h3", {}, "Meeting notes"),
+    el("p", { class: "notes" + (d.notes.trim() ? "" : " empty") }, d.notes.trim() || "No notes were taken at this meeting."),
+    flags.length ? el("div", { class: "flags" },
+      el("h3", {}, "Claude flagged"),
+      el("ul", {}, flags.map(f => el("li", {}, f))),
+    ) : null,
+    el("dl", { class: "meta" },
+      el("dt", {}, "Drafted by"), el("dd", {}, d.model + (d.attempts > 1 ? ` (${d.attempts} attempts)` : "")),
+      el("dt", {}, "Tokens"), el("dd", {}, `${d.input_tokens.toLocaleString()} in, ${d.output_tokens.toLocaleString()} out`),
+    ),
+  );
+}
+
+function letter(d, email) {
+  return el("div", {},
+    el("dl", { class: "envelope" },
+      el("dt", {}, "To"), el("dd", {}, d.email),
+      el("dt", {}, "Subject"), el("dd", { class: "subject" }, marked(email.subject)),
+    ),
+    el("p", { class: "letter" }, marked(email.body)),
+    el("div", { class: "after" },
+      el("span", {}, el("strong", {}, "Next step: "), email.next_step),
+      el("span", {}, `${d.word_count} words`),
+    ),
+    d.final ? el("details", { class: "original" },
+      el("summary", {}, "Show Claude's original draft"),
+      el("p", { class: "letter" }, d.draft.body),
+    ) : null,
+  );
+}
+
+function stampFor(d) {
+  const when = d.reviewed_at ? ` on ${time(d.reviewed_at)}` : "";
+  const text = {
+    approved: `Approved${when}. It's in the ready-to-send list.`,
+    edited: `Edited and approved${when}. Your version is in the ready-to-send list.`,
+    rejected: `Rejected${when}: ${d.reject_note}`,
+  }[d.status];
+  return el("div", { class: `stamp ${d.status}` }, el("p", {}, text));
+}
+
+function editor(d) {
+  const e = d.draft;
+  const status = el("p", { class: "left-to-fill", id: "left-to-fill", "aria-live": "polite" });
+  const update = () => {
+    const text = $("#f-subject").value + "\n" + $("#f-body").value;
+    const left = text.match(PLACEHOLDER) || [];
+    status.className = "left-to-fill" + (left.length ? "" : " done");
+    status.textContent = left.length
+      ? `Fill ${left.length === 1 ? "this placeholder" : `these ${left.length} placeholders`} before saving: ${left.join(", ")}`
+      : "No placeholders left.";
+    const save = $("#save-edits");
+    if (save) save.disabled = left.length > 0;
+  };
+  const form = el("form", { id: "edit-form", onsubmit: ev => { ev.preventDefault(); saveEdits(); }, oninput: update },
+    el("label", { class: "field" }, el("span", {}, "Subject"), el("input", { id: "f-subject", value: e.subject })),
+    el("label", { class: "field" }, el("span", {}, "Email"), el("textarea", { id: "f-body" }, e.body)),
+    status,
+    el("label", { class: "field" }, el("span", {}, "Next step (for you, not sent)"), el("input", { id: "f-next", value: e.next_step })),
+  );
+  queueMicrotask(update);
+  return form;
+}
+
+function verdict(d) {
+  const blocked = d.placeholders.length > 0;
+  if (state.mode === "edit") {
+    return el("div", { class: "verdict" },
+      el("span", { class: "why" }, "Your version replaces Claude's in the ready-to-send list. Claude's original is kept."),
+      el("button", { class: "btn", onclick: () => { state.mode = "view"; render(); } }, "Cancel"),
+      el("button", { class: "btn approve", id: "save-edits", form: "edit-form", type: "submit" }, "Save and approve"),
+    );
+  }
+  if (state.mode === "reject") {
+    return el("form", { class: "verdict", onsubmit: ev => { ev.preventDefault(); rejectDraft(); } },
+      el("div", { class: "reject-box" },
+        el("label", { class: "visually-hidden", for: "reject-note" }, "Why are you rejecting this draft?"),
+        el("input", { id: "reject-note", placeholder: "Why are you rejecting it? For example: wrong product claim", required: true, autocomplete: "off" }),
+      ),
+      el("button", { class: "btn", type: "button", onclick: () => { state.mode = "view"; render(); } }, "Cancel"),
+      el("button", { class: "btn danger", type: "submit" }, "Reject draft"),
+    );
+  }
+  return el("div", { class: "verdict" },
+    el("button", { class: "btn quiet", "aria-keyshortcuts": "R", onclick: () => { state.mode = "reject"; render(); } }, "Reject", el("kbd", { "aria-hidden": "true" }, "R")),
+    el("span", { class: "why" }, blocked
+      ? `Fill the ${d.placeholders.length === 1 ? "highlighted placeholder" : `${d.placeholders.length} highlighted placeholders`} before approving. Choose Edit to fill ${d.placeholders.length === 1 ? "it" : "them"} in.`
+      : `Approving sends this to the ready-to-send list exactly as written, signed ${firstName(d.owner)}.`),
+    el("button", { class: "btn", "aria-keyshortcuts": "E", onclick: () => { state.mode = "edit"; render(); } }, "Edit", el("kbd", { "aria-hidden": "true" }, "E")),
+    el("button", { class: "btn approve", "aria-keyshortcuts": "A", disabled: blocked, onclick: approveDraft }, "Approve", el("kbd", { "aria-hidden": "true" }, "A")),
+  );
+}
+
+// ---------- Actions ----------
+
+function advance(prev) {
+  const next = pending()[0];
+  state.selected = next ? next.meeting_id : prev;
+  state.mode = "view";
+}
+
+async function run(action, label) {
+  const id = state.selected;
+  try {
+    apply(await action(id));
+    advance(id);
+    render();
+    toast(label);
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+
+const approveDraft = () => run(id => api(`/api/drafts/${id}/approve`, {}), "Approved. Added to ready to send.");
+const rejectDraft = () => {
+  const note = $("#reject-note").value.trim();
+  if (!note) { toast("Add a note saying why, so the salesperson knows what to fix.", true); return; }
+  run(id => api(`/api/drafts/${id}/reject`, { note }), "Rejected.");
+};
+const saveEdits = () => run(id => api(`/api/drafts/${id}/edit`, {
+  subject: $("#f-subject").value, body: $("#f-body").value, next_step: $("#f-next").value,
+}), "Saved and approved. Your version is ready to send.");
+
+document.addEventListener("keydown", ev => {
+  if (ev.target.closest("input, textarea") || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  const d = current();
+  if (!d) return;
+  const list = state.drafts;
+  const i = list.indexOf(d);
+  const key = ev.key.toLowerCase();
+  if (key === "j") { state.selected = list[Math.min(i + 1, list.length - 1)].meeting_id; state.mode = "view"; render(); }
+  else if (key === "k") { state.selected = list[Math.max(i - 1, 0)].meeting_id; state.mode = "view"; render(); }
+  else if (d.status !== "pending" || state.mode !== "view") return;
+  else if (key === "a" && !d.placeholders.length) approveDraft();
+  else if (key === "e") { state.mode = "edit"; render(); }
+  else if (key === "r") { state.mode = "reject"; render(); }
+  else return;
+  ev.preventDefault();
+});
+
+api("/api/drafts").then(data => { apply(data); render(); })
+  .catch(() => toast("Couldn't load drafts. Is the server running?", true));
+</script>
+</body>
+</html>

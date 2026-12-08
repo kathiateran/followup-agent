@@ -3,6 +3,7 @@
     uv run followup-agent draft --today 2026-12-08   # draft follow-ups, all pending
     uv run followup-agent review                      # approve, edit or reject each one
     uv run followup-agent status                      # counts and what's ready to send
+    uv run followup-agent serve                       # the review screen, in your browser
 """
 
 import argparse
@@ -38,6 +39,8 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("review", help="Approve, edit or reject each pending draft.")
     sub.add_parser("status", help="Show how many drafts are in each status.")
+    serve = sub.add_parser("serve", help="Open the review screen in your browser.")
+    serve.add_argument("--port", type=int, default=8000)
 
     args = parser.parse_args(argv)
     store = Store(OUTPUT_DIR)
@@ -48,6 +51,8 @@ def main(argv: list[str] | None = None) -> int:
         return run_status(store)
     if args.command == "status":
         return run_status(store)
+    if args.command == "serve":
+        return run_serve(store, args.port)
     return 1
 
 
@@ -117,6 +122,16 @@ def run_status(store: Store) -> int:
     print(f"Ready to send: {len(ready)} (in {store.ready_path.relative_to(OUTPUT_DIR.parent)})")
     for r in ready:
         print(f"  {r['meeting_id']} → {r['to']}: {r['subject']}")
+    return 0
+
+
+def run_serve(store: Store, port: int) -> int:
+    import uvicorn
+
+    from followup_agent.web import create_app
+
+    print(f"Review screen: http://127.0.0.1:{port}  (Ctrl+C to stop)")
+    uvicorn.run(create_app(store), host="127.0.0.1", port=port, log_level="warning")
     return 0
 
 

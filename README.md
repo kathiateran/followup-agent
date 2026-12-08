@@ -23,7 +23,10 @@ uv run pytest
 # 4. Draft follow-ups for the sample data
 uv run followup-agent draft --today 2026-12-08
 
-# 5. Review each draft: approve, edit or reject
+# 5. Review each draft on the review screen (http://127.0.0.1:8000)
+uv run followup-agent serve
+
+#    ...or in the terminal
 uv run followup-agent review
 
 # 6. See what's ready to send
