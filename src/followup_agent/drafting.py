@@ -5,6 +5,7 @@ fake model that returns whatever text they want and costs nothing.
 """
 
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from string import Template
 from typing import Protocol
@@ -99,26 +100,39 @@ class DraftResult:
         return self.draft is not None
 
 
-def build_prompts(meeting: Meeting) -> tuple[str, str]:
-    system = (PROMPTS_DIR / "draft_followup_system.md").read_text(encoding="utf-8")
-    user = Template((PROMPTS_DIR / "draft_followup_user.md").read_text(encoding="utf-8"))
-    return system, user.substitute(
+def _prompt(name: str) -> str:
+    return (PROMPTS_DIR / name).read_text(encoding="utf-8")
+
+
+def _day(d: date) -> str:
+    return f"{d.isoformat()} ({d.strftime('%A')})"
+
+
+def build_prompts(meeting: Meeting, today: date) -> tuple[str, str]:
+    """Fill the prompt templates in prompts/ for one meeting."""
+    system = Template(_prompt("draft_followup_system.md")).substitute(
+        relay_facts=_prompt("relay_facts.md").strip(),
+    )
+    user = Template(_prompt("draft_followup_user.md")).substitute(
+        today=_day(today),
         contact=meeting.contact,
         company=meeting.company,
-        date=meeting.date.isoformat(),
+        date=_day(meeting.date),
+        days_ago=(today - meeting.date).days,
         owner=meeting.owner,
         notes=meeting.notes.strip() or "(no notes were taken)",
     )
+    return system, user
 
 
-def draft_followup(meeting: Meeting, model: Model, retries: int = 1) -> DraftResult:
+def draft_followup(meeting: Meeting, model: Model, today: date, retries: int = 1) -> DraftResult:
     """Ask the model for a draft and validate it. Retry once if it's invalid.
 
     On a retry, the validation error is sent back so the model can fix it.
     If every attempt fails, the result carries the error instead of a draft:
     a bad reply never becomes a draft.
     """
-    system, user = build_prompts(meeting)
+    system, user = build_prompts(meeting, today)
     prompt = user
     input_tokens = output_tokens = 0
     error = None

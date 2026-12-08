@@ -54,9 +54,11 @@ def run_draft(args: argparse.Namespace) -> int:
     results: list[DraftResult] = []
     for meeting in gaps:
         print(f"\n— {meeting.id} · {meeting.contact}, {meeting.company} ({meeting.date})")
-        result = draft_followup(meeting, model)
+        result = draft_followup(meeting, model, today=args.today)
         results.append(result)
         if result.ok:
+            if result.attempts > 1:
+                print(f"  (needed {result.attempts} attempts)")
             print(f"  Subject: {result.draft.subject}")
             print(f"  Next step: {result.draft.next_step}")
             if result.draft.missing_info:

@@ -1,0 +1,160 @@
+[
+  {
+    "meeting_id": "m11",
+    "contact": "Aisha Bello",
+    "company": "Greenleaf Grocers",
+    "draft": {
+      "subject": "Curbside pickup slots for Greenleaf Grocers",
+      "body": "Hi Aisha,\n\nThank you for taking the time to meet with me on November 18. You mentioned that you want customers at your two neighborhood stores to be able to book curbside pickup slots, and that keeping costs low matters a lot as you choose a tool. That's a fair priority, and I want to make sure any option we discuss fits it.\n\nYou asked about a free trial. I'm checking the trial terms for you, and I'll confirm exactly what is included and how long it runs. [Trial length and included features to confirm]\n\nWould you be open to a 20-minute call this week? I'd walk you through how pickup slot booking would work across both stores and answer your pricing questions directly. Does Thursday at [time] work for you?\n\nBest,\nMarcus",
+      "next_step": "Confirm the free trial terms and book a 20-minute call with Aisha to walk through curbside pickup booking for both stores.",
+      "missing_info": [
+        "Free trial length and included features",
+        "Confirmation that a free trial is available for Greenleaf Grocers",
+        "Proposed call day and time"
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 950,
+    "output_tokens": 380,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m13",
+    "contact": "Maya Patel",
+    "company": "Orbit Learning",
+    "draft": {
+      "subject": "Tutor availability and online payments: next steps for Orbit Learning",
+      "body": "Hi Maya,\n\nThank you for walking me through how Orbit Learning runs tutoring today. Parents booking by email and tutors maintaining availability in a shared Google Sheet is a lot to coordinate across about 25 tutors, and I can see why you want tutors to manage their own availability.\n\nYou also asked whether parents can pay per session online. I want to be accurate about that: I'll confirm the exact payment options and how they work for your setup before we talk again, so you're not relying on my memory of the call.\n\nThe next step we discussed is a demo for the founders. Would [proposed day and time] work for a 30-minute call with you and the founders? I'll walk through tutor-managed availability and the per-session payment question using your current process as the example.\n\nBest,\nSofia",
+      "next_step": "Send Maya a calendar invite for a founders' demo at a proposed time, and confirm the online per-session payment details before the demo.",
+      "missing_info": [
+        "Proposed date and time for the founders' demo",
+        "Confirmation of whether Relay supports online per-session payment for parents and how it works",
+        "Length and format of the demo (draft assumes 30 minutes)"
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 960,
+    "output_tokens": 412,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m04",
+    "contact": "Tom Becker",
+    "company": "Harborview Fitness",
+    "draft": {
+      "subject": "Following up on our conversation, Harborview Fitness",
+      "body": "Hi Tom,\n\nThanks for taking the time to meet with me on December 1. I wanted to follow up and check in after our conversation about Harborview Fitness.\n\nI don't have detailed notes from our discussion, so I'd like to make sure I understood what would be most useful for you. Could you tell me which part of booking and reminders is most important for your members right now, and whether you'd prefer a short call or a quick demo next?\n\nAny details you share will help me point you to the most relevant information.\n\nBest,\nMarcus",
+      "next_step": "Send Tom a short check-in and ask which topic matters most, then offer a 20-minute call next week.",
+      "missing_info": [
+        "meeting notes"
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 889,
+    "output_tokens": 257,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m05",
+    "contact": "Lucía Hernández",
+    "company": "Grupo Alameda",
+    "draft": {
+      "subject": "Propuesta para reservaciones de Grupo Alameda",
+      "body": "Hola Lucía,\n\nGracias por su tiempo esta semana. Me quedó claro que en sus 4 restaurantes de Guadalajara las reservaciones llegan por WhatsApp y teléfono, y que se pierden con facilidad. El recordatorio por WhatsApp fue lo que más le interesó, así que quiero enfocar la propuesta en eso.\n\nComo me pidió, le envío la propuesta en español con precios en pesos. Incluirá [detalle de precios en MXN para los 4 restaurantes] y [plazo de implementación].\n\nEntiendo que usted decide junto con su socio antes de fin de mes. Si le sirve, podemos agendar una llamada de 20 minutos la próxima semana para revisar la propuesta juntos y resolver cualquier duda que tenga su socio.\n\n¿Le funciona el martes [fecha y hora propuestas]?\n\nSaludos,\nSofia",
+      "next_step": "Send the Spanish proposal with peso pricing and propose a 20-minute review call next week before the end-of-month decision.",
+      "missing_info": [
+        "Peso pricing for the 4 restaurants (MXN)",
+        "Implementation timeline",
+        "Proposed call date and time",
+        "Confirm that the proposal document is ready to attach"
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 993,
+    "output_tokens": 465,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m18",
+    "contact": "Liam O'Connor",
+    "company": "Maplewood Senior Living",
+    "draft": {
+      "subject": "Booking visits and tours at Maplewood, plus SSO question",
+      "body": "Hi Liam,\n\nThank you for walking me through how families book visits and tours at Maplewood. It was helpful to hear that many families still prefer booking by phone, and that you need large-text booking pages and phone confirmations for them.\n\nYou also mentioned you would check with IT about single sign-on. Once you have their answer, I can make sure we cover it in our next conversation so you have what you need to decide.\n\nWould you be open to a 30-minute call with me next week? I can show you how the large-text booking page and phone confirmation flow would work for a family booking a visit, and we can go through your SSO question with whatever IT tells you.\n\nBest,\nMarcus",
+      "next_step": "Send Liam a proposed time for a 30-minute call next week to show the large-text booking page and phone confirmation flow, and confirm what Relay can offer on single sign-on.",
+      "missing_info": [
+        "Confirm that Relay supports the large-text booking page and phone confirmation flow described in the notes before sending, or remove those references.",
+        "Confirm Relay's single sign-on capability; the notes do not say whether Relay supports SSO.",
+        "Proposed day and time for the follow-up call next week."
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 948,
+    "output_tokens": 418,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m10",
+    "contact": "Ryan Walsh",
+    "company": "Lakeside Property Management",
+    "draft": {
+      "subject": "Tech scheduling windows and on-the-way texts for Lakeside",
+      "body": "Hi Ryan,\n\nThank you for walking through technician scheduling on our second call. It was helpful to hear how you want tenants to pick a 2-hour window and receive a text when the technician is on the way.\n\nTo make sure the setup fits your team, could you confirm how many technicians would need logins? Once I have that number, I can put together a clear overview for you and your maintenance coordinator.\n\nWould you be free for a 30-minute call next week so we can review the tenant booking flow together and go through the technician logins? Please send over a few times that work for you, and I will confirm one.\n\nBest,\nSofia",
+      "next_step": "Send Ryan a few time options for a 30-minute call next week to review the tenant booking flow and technician logins.",
+      "missing_info": [
+        "Number of technicians who would need logins",
+        "Confirmation of the proposed call time next week (add specific availability if you want to propose times)"
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 955,
+    "output_tokens": 329,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m14",
+    "contact": "Carlos Ruiz",
+    "company": "Riverbend Coffee Roasters",
+    "draft": {
+      "subject": "Paid cupping class bookings and waitlist for Riverbend",
+      "body": "Hi Carlos,\n\nThank you for taking the time to meet with me on December 4th. It was great to hear about your weekend cupping classes and wholesale tastings at Riverbend Coffee Roasters. You mentioned that you want paid class bookings with a waitlist, and that makes a lot of sense for how your classes fill up.\n\nYou also mentioned a competitor quote. I would be glad to look at that with you so we can compare what each option includes for your classes and tastings. If you can share the quote or the main points from it, I can walk through how Relay handles paid bookings and waitlists so you can see the differences side by side.\n\nWould you be free for a 30-minute call [day and time] this week so we can go through your class schedule and the competitor quote together?\n\nBest,\nAva",
+      "next_step": "Send Carlos a calendar invite for a 30-minute call this week to review his class schedule and the competitor quote.",
+      "missing_info": [
+        "Proposed call day and time to fill the placeholder in the body",
+        "Confirm whether Relay's paid booking and waitlist features cover his needs before making any claims",
+        "Competitor quote price and details, which Carlos did not share in the meeting"
+      ]
+    },
+    "error": null,
+    "attempts": 2,
+    "input_tokens": 1951,
+    "output_tokens": 1442,
+    "model": "claude-haiku-5-5"
+  },
+  {
+    "meeting_id": "m06",
+    "contact": "Grace Liu",
+    "company": "Atlas Coworking",
+    "draft": {
+      "subject": "Room booking for Atlas Coworking's two locations",
+      "body": "Hi Grace,\n\nThank you for walking me through how members book meeting rooms at Atlas Coworking. Moving off the shared spreadsheet to stop the double-bookings across your two locations sounds like the right priority, and member logins for room booking is exactly the kind of thing Relay is built for.\n\nYou also asked about a discount for annual billing. I want to give you an accurate answer rather than a guess, so I'm checking the current annual pricing for two locations and will send you the figures: [annual billing discount details].\n\nWould you be open to a 30-minute walkthrough next week? I'll show you how room booking with member logins would work across both sites and bring the annual pricing with me. Please let me know a day and time that suits you, and I'll send an invite.\n\nBest,\nAva",
+      "next_step": "Send Grace the confirmed annual billing pricing and propose a 30-minute room booking walkthrough for both locations next week.",
+      "missing_info": [
+        "Annual billing discount details and pricing for two locations (confirm what is available before sending)",
+        "Confirmation of the proposed 30-minute walkthrough timing and whether Grace is the right decision maker",
+        "Confirmation that member-login room booking matches what Relay offers before the email makes that claim"
+      ]
+    },
+    "error": null,
+    "attempts": 1,
+    "input_tokens": 939,
+    "output_tokens": 437,
+    "model": "claude-haiku-5-5"
+  }
+]
