@@ -1,0 +1,58 @@
+[
+  {
+    "id": "e01",
+    "meeting_id": "m01",
+    "to": "priya.raman@northwind.example",
+    "subject": "Relay pricing for 40 users + Monterrey pilot",
+    "sent_at": "2026-11-24"
+  },
+  {
+    "id": "e02",
+    "meeting_id": "m02",
+    "to": "d.okafor@brightlinedental.example",
+    "subject": "Relay + Dentrix integration details",
+    "sent_at": "2026-11-26"
+  },
+  {
+    "id": "e03",
+    "meeting_id": "m08",
+    "to": "elena.petrova@bluebirdvet.example",
+    "subject": "Vaccine reminders and how we protect client data",
+    "sent_at": "2026-12-04"
+  },
+  {
+    "id": "e04",
+    "meeting_id": "m09",
+    "to": "ryan.walsh@lakesidepm.example",
+    "subject": "Relay overview deck for your team",
+    "sent_at": "2026-11-11"
+  },
+  {
+    "id": "e05",
+    "meeting_id": "m12",
+    "to": "kenji@fieldstonearch.example",
+    "subject": "Next call with your office manager",
+    "sent_at": "2026-11-27"
+  },
+  {
+    "id": "e06",
+    "meeting_id": "m15",
+    "to": "julia.novak@copperleafcpa.example",
+    "subject": "Intake forms + January start",
+    "sent_at": "2026-11-21"
+  },
+  {
+    "id": "e07",
+    "meeting_id": "m17",
+    "to": "fatima@sunpeaksolar.example",
+    "subject": "Your Relay contract",
+    "sent_at": "2026-11-25"
+  },
+  {
+    "id": "e08",
+    "meeting_id": "m19",
+    "to": "nora@kestrelanalytics.example",
+    "subject": "Relay API docs and embed code",
+    "sent_at": "2026-11-20"
+  }
+]

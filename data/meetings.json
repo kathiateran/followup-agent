@@ -1,0 +1,182 @@
+[
+  {
+    "id": "m01",
+    "contact": "Priya Raman",
+    "email": "priya.raman@northwind.example",
+    "company": "Northwind Logistics",
+    "date": "2026-11-23",
+    "owner": "Sofia Mendez",
+    "notes": "Ops lead for 3 warehouses. Drivers miss pickup windows because customers book by phone. Liked the SMS reminders demo. Wants pricing for 40 users and a pilot at the Monterrey site first."
+  },
+  {
+    "id": "m02",
+    "contact": "Daniel Okafor",
+    "email": "d.okafor@brightlinedental.example",
+    "company": "Brightline Dental Group",
+    "date": "2026-11-24",
+    "owner": "Marcus Lee",
+    "notes": "Practice manager, 6 clinics. No-show rate around 15%. Asked whether Relay integrates with their practice software (Dentrix). Budget approved for Q1."
+  },
+  {
+    "id": "m03",
+    "contact": "Hannah Kowalski",
+    "email": "hannah@cedarandpine.example",
+    "company": "Cedar & Pine Interiors",
+    "date": "2026-12-08",
+    "owner": "Sofia Mendez",
+    "notes": "Owner of a 5-person design studio. Books consultations through Instagram DMs and loses track. Interested in the booking page and deposit collection. Wants to see a sample booking page."
+  },
+  {
+    "id": "m04",
+    "contact": "Tom Becker",
+    "email": "tom.becker@harborviewfitness.example",
+    "company": "Harborview Fitness",
+    "date": "2026-12-01",
+    "owner": "Marcus Lee",
+    "notes": ""
+  },
+  {
+    "id": "m05",
+    "contact": "Lucía Hernández",
+    "email": "lucia.hernandez@grupoalameda.example",
+    "company": "Grupo Alameda",
+    "date": "2026-12-02",
+    "owner": "Sofia Mendez",
+    "notes": "Directora de operaciones, 4 restaurantes en Guadalajara. Las reservaciones llegan por WhatsApp y teléfono y se pierden. Le interesó el recordatorio por WhatsApp. Pidió una propuesta en español y precios en pesos. Decide junto con el socio antes de fin de mes."
+  },
+  {
+    "id": "m06",
+    "contact": "Grace Liu",
+    "email": "grace@atlascowork.example",
+    "company": "Atlas Coworking",
+    "date": "2026-12-05",
+    "owner": "Ava Chen",
+    "notes": "Community manager, 2 locations. Members book meeting rooms on a shared spreadsheet and double-book. Wants room booking with member logins. Asked about a discount for annual billing."
+  },
+  {
+    "id": "m07",
+    "contact": "Omar Haddad",
+    "email": "omar@summitridge.example",
+    "company": "Summit Ridge Outfitters",
+    "date": "2026-12-06",
+    "owner": "Marcus Lee",
+    "notes": "Runs guided hiking tours. Needs group bookings with a max group size and waivers signed before the tour. Will share their current waiver PDF."
+  },
+  {
+    "id": "m08",
+    "contact": "Elena Petrova",
+    "email": "elena.petrova@bluebirdvet.example",
+    "company": "Bluebird Veterinary",
+    "date": "2026-11-30",
+    "owner": "Ava Chen",
+    "notes": "Clinic director. Front desk spends 2 hours a day on reminder calls. Wants automated vaccine reminders. Concerned about data privacy for pet owner records."
+  },
+  {
+    "id": "m09",
+    "contact": "Ryan Walsh",
+    "email": "ryan.walsh@lakesidepm.example",
+    "company": "Lakeside Property Management",
+    "date": "2026-11-10",
+    "owner": "Sofia Mendez",
+    "notes": "First call. Manages 300 rental units. Tenants book maintenance visits by email. Wanted a general overview and a short deck to share internally."
+  },
+  {
+    "id": "m10",
+    "contact": "Ryan Walsh",
+    "email": "ryan.walsh@lakesidepm.example",
+    "company": "Lakeside Property Management",
+    "date": "2026-12-03",
+    "owner": "Sofia Mendez",
+    "notes": "Second call, with their maintenance coordinator. Walked through technician scheduling. They want tenants to pick a 2-hour window and get a text when the tech is on the way. Need to confirm how many technicians would need logins."
+  },
+  {
+    "id": "m11",
+    "contact": "Aisha Bello",
+    "email": "aisha@greenleafgrocers.example",
+    "company": "Greenleaf Grocers",
+    "date": "2026-11-18",
+    "owner": "Marcus Lee",
+    "notes": "Owner of 2 neighborhood grocery stores. Wants customers to book curbside pickup slots. Price-sensitive: currently pays nothing for a basic form tool. Asked for a free trial."
+  },
+  {
+    "id": "m12",
+    "contact": "Kenji Watanabe",
+    "email": "kenji@fieldstonearch.example",
+    "company": "Fieldstone Architects",
+    "date": "2026-11-26",
+    "owner": "Ava Chen",
+    "notes": "Partner. Client site visits are scheduled over long email threads. Liked calendar sync with Outlook. Wants to loop in their office manager on the next call."
+  },
+  {
+    "id": "m13",
+    "contact": "Maya Patel",
+    "email": "maya.patel@orbitlearning.example",
+    "company": "Orbit Learning",
+    "date": "2026-11-27",
+    "owner": "Sofia Mendez",
+    "notes": "Head of tutoring, about 25 tutors. Parents book sessions by email and tutors set availability in a Google Sheet. Wants tutors to manage their own availability. Asked if parents can pay per session online. Next step: demo for the founders."
+  },
+  {
+    "id": "m14",
+    "contact": "Carlos Ruiz",
+    "email": "carlos@riverbendcoffee.example",
+    "company": "Riverbend Coffee Roasters",
+    "date": "2026-12-04",
+    "owner": "Ava Chen",
+    "notes": "Runs weekend cupping classes and wholesale tastings. Wants paid class bookings with a waitlist. Mentioned a competitor quote but did not say the price."
+  },
+  {
+    "id": "m15",
+    "contact": "Julia Novak",
+    "email": "julia.novak@copperleafcpa.example",
+    "company": "Copperleaf Accounting",
+    "date": "2026-11-20",
+    "owner": "Marcus Lee",
+    "notes": "Managing partner. Tax season bookings overwhelm reception. Wants intake forms attached to each booking. Ready to start in January."
+  },
+  {
+    "id": "m16",
+    "contact": "Ben Carter",
+    "email": "ben.carter@tidewatermarine.example",
+    "company": "Tidewater Marine Supply",
+    "date": "2026-12-07",
+    "owner": "Ava Chen",
+    "notes": "Service manager. Boat maintenance appointments are seasonal and spike in spring. Wants to start before March. Asked for references from other marine businesses."
+  },
+  {
+    "id": "m17",
+    "contact": "Fatima Zahra",
+    "email": "fatima@sunpeaksolar.example",
+    "company": "Sunpeak Solar Installers",
+    "date": "2026-11-25",
+    "owner": "Sofia Mendez",
+    "notes": "Sales director. Home assessments get booked by 4 reps with no shared view. Wants round-robin assignment. Very engaged, asked for the contract the same day."
+  },
+  {
+    "id": "m18",
+    "contact": "Liam O'Connor",
+    "email": "liam.oconnor@maplewoodliving.example",
+    "company": "Maplewood Senior Living",
+    "date": "2026-12-02",
+    "owner": "Marcus Lee",
+    "notes": "Family relations coordinator. Families book visits and tours by phone. Needs large-text booking pages and phone confirmation for residents' families who prefer calls. Will check with IT about single sign-on."
+  },
+  {
+    "id": "m19",
+    "contact": "Nora Svensson",
+    "email": "nora@kestrelanalytics.example",
+    "company": "Kestrel Analytics",
+    "date": "2026-11-19",
+    "owner": "Ava Chen",
+    "notes": "COO. Wants a booking link for sales demos embedded on their website. Small team of 8. Asked for API docs."
+  },
+  {
+    "id": "m20",
+    "contact": "Isabel Ortiz",
+    "email": "isabel@lumenprint.example",
+    "company": "Lumen Print Studio",
+    "date": "2026-12-09",
+    "owner": "Sofia Mendez",
+    "notes": "Meeting scheduled for tomorrow. Agenda: walk through print-order pickup scheduling."
+  }
+]
