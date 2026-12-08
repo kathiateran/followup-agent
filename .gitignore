@@ -1,0 +1,21 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Run output (drafts and logs are regenerated each run)
+output/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

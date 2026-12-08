@@ -1,0 +1,21 @@
+[project]
+name = "followup-agent"
+version = "0.1.0"
+description = "Finds sales meetings with no follow-up, drafts one with Claude, and holds every draft for human approval."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.18.0",
+    "fastapi>=0.165.2",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "uvicorn>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
