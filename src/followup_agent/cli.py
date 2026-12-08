@@ -16,12 +16,16 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from followup_agent.data import load_meetings, load_sent_emails
-from followup_agent.drafting import DEFAULT_MODEL, ClaudeModel, DraftResult, draft_followup
+from followup_agent.drafting import DEFAULT_MAX_TOKENS, DEFAULT_MODEL, ClaudeModel, DraftResult
 from followup_agent.gaps import DEFAULT_DAYS, find_gaps
+from followup_agent.run import (
+    DEFAULT_LIMIT, DEFAULT_MAX_RUN_TOKENS, draft_meetings, log_run, read_runs,
+)
 from followup_agent.review import DraftRecord, Status, Store, counts, ready_to_send
 from followup_agent.terminal import review_pending
 
 OUTPUT_DIR = Path(__file__).resolve().parents[2] / "output"
+RUNS_LOG = OUTPUT_DIR / "runs.jsonl"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -32,7 +36,11 @@ def main(argv: list[str] | None = None) -> int:
     draft.add_argument("--today", type=date.fromisoformat, default=date.today(),
                        help="Date to check against, YYYY-MM-DD. The sample data is written for 2026-12-08.")
     draft.add_argument("--days", type=int, default=DEFAULT_DAYS, help="Days before a follow-up is due.")
-    draft.add_argument("--limit", type=int, default=10, help="Most drafts to write in one run.")
+    draft.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="Most drafts to write in one run.")
+    draft.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS,
+                       help="Token limit for each request to Claude, thinking included.")
+    draft.add_argument("--max-run-tokens", type=int, default=DEFAULT_MAX_RUN_TOKENS,
+                       help="Stop starting new drafts once the run has used this many tokens.")
     draft.add_argument("--model", default=DEFAULT_MODEL)
     draft.add_argument("--redraft", action="store_true",
                        help="Replace drafts that are still pending. Reviewed drafts are never replaced.")
@@ -76,34 +84,44 @@ def run_draft(args: argparse.Namespace, store: Store) -> int:
         return run_status(store)
     if len(todo) > args.limit:
         print(f"Drafting the oldest {args.limit}; the rest wait for the next run.")
-        todo = todo[: args.limit]
 
-    model = ClaudeModel(model=args.model)
-    results: list[DraftResult] = []
-    for meeting in todo:
-        print(f"\n— {meeting.id} · {meeting.contact}, {meeting.company} ({meeting.date})")
-        result = draft_followup(meeting, model, today=args.today)
-        results.append(result)
-        if result.ok:
-            if result.attempts > 1:
-                print(f"  (needed {result.attempts} attempts)")
-            print(f"  Subject: {result.draft.subject} ({len(result.draft.body.split())} words)")
-            print(f"  Next step: {result.draft.next_step}")
-            if result.draft.missing_info:
-                print(f"  Missing: {', '.join(result.draft.missing_info)}")
-            records.append(DraftRecord.from_result(result, model=args.model))
-        else:
-            print(f"  Failed after {result.attempts} attempts: {result.error}")
-
+    model = ClaudeModel(model=args.model, max_tokens=args.max_tokens)
+    run = draft_meetings(
+        todo, model, model_name=args.model, today=args.today,
+        limit=args.limit, max_run_tokens=args.max_run_tokens, on_result=print_result,
+    )
+    records += [DraftRecord.from_result(r, model=args.model) for r in run.results if r.ok]
     store.save(records)
-    save_failures([r for r in results if not r.ok])
+    save_failures([r for r in run.results if not r.ok])
+    summary = log_run(run, RUNS_LOG)
 
-    tokens_in = sum(r.input_tokens for r in results)
-    tokens_out = sum(r.output_tokens for r in results)
-    ok = sum(r.ok for r in results)
-    print(f"\n{ok}/{len(results)} drafted. Tokens: {tokens_in} in, {tokens_out} out.")
-    print("Every draft is pending. Run 'uv run followup-agent review' to approve, edit or reject them.")
+    print(f"\n{summary['drafted']}/{len(run.results)} drafted. "
+          f"Tokens: {run.input_tokens:,} in, {run.output_tokens:,} out. Estimated cost: {_usd(run.cost)}.")
+    if run.skipped_for_limit:
+        print(f"{run.skipped_for_limit} left for the next run (--limit {args.limit}).")
+    if run.stopped_for_budget:
+        print(f"Stopped early: the run reached its token budget (--max-run-tokens {args.max_run_tokens:,}). "
+              f"{run.stopped_for_budget} not drafted.")
+    print("Every draft is pending. Review them with 'uv run followup-agent serve' or 'review'.")
     return 0
+
+
+def print_result(result: DraftResult) -> None:
+    m = result.meeting
+    print(f"\n— {m.id} · {m.contact}, {m.company} ({m.date})")
+    if not result.ok:
+        print(f"  Failed after {result.attempts} attempts: {result.error}")
+        return
+    if result.attempts > 1:
+        print(f"  (needed {result.attempts} attempts)")
+    print(f"  Subject: {result.draft.subject} ({len(result.draft.body.split())} words)")
+    print(f"  Next step: {result.draft.next_step}")
+    if result.draft.missing_info:
+        print(f"  Missing: {', '.join(result.draft.missing_info)}")
+
+
+def _usd(cost: float | None) -> str:
+    return "unknown for this model" if cost is None else f"${cost:.4f}"
 
 
 def save_failures(failures: list[DraftResult]) -> None:
@@ -122,6 +140,13 @@ def run_status(store: Store) -> int:
     print(f"Ready to send: {len(ready)} (in {store.ready_path.relative_to(OUTPUT_DIR.parent)})")
     for r in ready:
         print(f"  {r['meeting_id']} → {r['to']}: {r['subject']}")
+
+    runs = read_runs(RUNS_LOG)
+    if runs:
+        tokens = sum(r["input_tokens"] + r["output_tokens"] for r in runs)
+        costs = [r["cost_usd"] for r in runs if r["cost_usd"] is not None]
+        print(f"Drafting runs: {len(runs)}, {tokens:,} tokens, about ${sum(costs):.4f} in total"
+              f" (log: {RUNS_LOG.relative_to(OUTPUT_DIR.parent)})")
     return 0
 
 
