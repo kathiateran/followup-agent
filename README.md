@@ -17,9 +17,14 @@ uv sync
 # 2. Add your API key
 cp .env.example .env   # then paste your key into .env
 
-# 3. Run the tests
+# 3. Run the tests (they use a fake model and cost nothing)
 uv run pytest
+
+# 4. Draft follow-ups for the sample data
+uv run followup-agent draft --today 2026-12-08
 ```
+
+The sample data is written for 2026-12-08, so pass that date to get the expected 8 meetings. Drafts are saved to `output/drafts.json`, which git ignores.
 
 ## Layout
 

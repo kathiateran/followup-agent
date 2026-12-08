@@ -11,6 +11,9 @@ dependencies = [
     "uvicorn>=0.56.0",
 ]
 
+[project.scripts]
+followup-agent = "followup_agent.cli:main"
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
