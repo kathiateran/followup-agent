@@ -4,7 +4,8 @@ An agent that finds sales meetings nobody followed up on, drafts the follow-up e
 
 All the data is made up: the people, the companies, and the product being sold (a booking and reminders tool called **Relay**).
 
-![The review screen: meeting notes on the left, Claude's draft on the right, with an unfilled price placeholder highlighted and Approve disabled until it's filled in](docs/follow-up-agent-test-1.png)(docs/follow-up-agent-test-2.png)
+![The review screen](docs/follow-up-agent-test-1.png)
+![The Edit / Approve screen](docs/follow-up-agent-test-2.png)
 
 ## What it does and why
 
