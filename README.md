@@ -99,7 +99,7 @@ Every run is logged to `output/runs.jsonl` with its tokens and estimated cost, a
 
 ## How this was built
 
-I planned this project and built it with Claude Code over two days. Claude Code wrote the code, which is why the commits list Claude as the author. I set the direction, ran the agent, and reviewed the results at every step. I reviewed each piece before moving on: the gap finder's tests before its code, the approval rules, the review screen and the cost cap.
+I planned this project and built it with Claude Code. Claude Code is the code author. I set the direction, ran the agent, and reviewed the results at every step. I reviewed each piece before moving on: the gap finder's tests before its code, the approval rules, the review screen and the cost cap.
 
 ## Project layout
 
